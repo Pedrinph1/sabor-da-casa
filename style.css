@@ -1,0 +1,1556 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: clip;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: clip;
+    width: 100%;
+}
+
+main {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+}
+
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+#carouselExample,
+#secao-cardapio,
+#secao-contato {
+    scroll-margin-top: 110px;
+    /* =======> evitar que o topo da seção fique escondido atrás do cabeçalho fixo (sticky)*/
+}
+
+#cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: black;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    padding: 10px 30px;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+#logo {
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+#logo a {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-right: 10px;
+}
+
+.logo-icon-sobrenos {
+    width: 70px;
+}
+
+h1 {
+    color: aliceblue;
+    font-size: 25px;
+    font-family: Georgia, 'Times New Roman', Times, serif, 'Arial Narrow', Arial, sans-serif;
+}
+
+.h1-sobrenos {
+    font-size: 20px;
+}
+
+#logo strong {
+    font-weight: 800;
+    font-size: 32px;
+    color: rgb(250, 163, 3);
+    line-height: 1.1;
+}
+
+.icone-estrela {
+    transform: translateY(-5px);
+    /* =======> o ícone da estrela estava dando "caô", então tivemos que mover ele pixel por pixel para ajustar */
+}
+
+
+/* =========================
+   MENU
+========================= */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: aliceblue;
+    font-weight: 400;
+    font-size: 16px;
+    gap: 5px;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+nav a img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background-color: rgb(246, 166, 18);
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: rgb(246, 166, 18);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* =========================
+   CARRINHO + PESQUISA
+========================= */
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* =========================
+   CARRINHO
+========================= */
+
+#carrinho {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#carrinho img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+
+/* =========================
+   CONTADOR DO CARRINHO
+========================= */
+
+#contador-carrinho {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    background-color: rgb(246, 166, 18);
+    color: black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   BARRA DE PESQUISA
+========================= */
+
+.sr-only {
+    /* ====> apenas para acessibilidade*/
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-form input {
+    width: 208px;
+    height: 40px;
+    padding: 10px 40px 10px 15px;
+    border-radius: 20px;
+    border: 1px solid rgb(255, 255, 255);
+    background-color: white;
+    color: rgb(0, 0, 0);
+    outline: none;
+}
+
+.search-form input::placeholder {
+    color: rgb(0, 0, 0);
+}
+
+
+/* =========================
+   LUPA
+========================= */
+
+.search-form::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 50%;
+    right: 15px;
+    top: 10px;
+}
+
+/* Cabo da lupa */
+.search-form::before {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 2px;
+    background-color: rgb(0, 0, 0);
+    transform: rotate(45deg);
+    right: 9px;
+    top: 25px;
+}
+
+
+/* ===================================================
+   RESPONSIVIDADE DO CABEÇALHO
+=================================================== */
+
+@media (max-width: 768px) {
+    #carouselExample,
+    #secao-cardapio,
+    #secao-contato {
+        scroll-margin-top: 195px;
+    }
+
+    #cabecalho {
+        flex-direction: column;
+        padding: 15px 16px;
+        gap: 16px;
+    }
+
+    #logo {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .logo-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    h1 {
+        font-size: 20px;
+        line-height: 1.1;
+    }
+
+    #logo strong {
+        font-size: 26px;
+    }
+
+    .acoes {
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .search-form input {
+        width: 150px;
+        height: 34px;
+        padding: 6px 32px 6px 12px;
+        font-size: 13px;
+        border-radius: 17px;
+    }
+
+    .search-form::after {
+        width: 10px;
+        height: 10px;
+        top: 11px;
+        right: 12px;
+    }
+
+    .search-form::before {
+        width: 6px;
+        top: 22px;
+        right: 8px;
+    }
+
+    #carrinho img {
+        width: 32px;
+        height: 32px;
+    }
+
+    #contador-carrinho {
+        width: 17px;
+        height: 17px;
+        font-size: 10px;
+        top: -6px;
+        right: -6px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: space-around;
+        gap: 10px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        /* Linha divisória sutil */
+    }
+
+    nav a {
+        font-size: 13px;
+        flex-direction: column;
+        /* Ícone em cima, texto embaixo */
+        gap: 4px;
+    }
+
+    nav a img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .icone-estrela {
+        transform: none;
+        /* Reseta o deslocamento no celular */
+    }
+}
+
+@media (max-width: 380px) {
+    .search-form input {
+        width: 130px;
+        /* Redução extra para caber com folga */
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+}
+
+
+/* ===================================================
+   CARROSSEL
+=================================================== */
+
+#carouselExample {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* Mantém cada banner na proporção nativa para evitar deformação e cortes */
+#carouselExample .carousel-item picture {
+    display: block;
+    width: 100%;
+    line-height: 0;
+}
+
+#carouselExample .carousel-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-position: center;
+}
+
+/* Navegação manual e indicadores do carrossel de promoções */
+#carouselExample .carousel-control-prev,
+#carouselExample .carousel-control-next {
+    top: 50%;
+    bottom: auto;
+    width: 48px;
+    height: 48px;
+    margin: 0 22px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background: rgba(24, 18, 12, 0.62);
+    opacity: 0.9;
+    transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+#carouselExample .carousel-control-prev:hover,
+#carouselExample .carousel-control-next:hover {
+    transform: translateY(-50%) scale(1.08);
+    background: #9c3c0c;
+    opacity: 1;
+}
+
+#carouselExample .carousel-control-prev:focus-visible,
+#carouselExample .carousel-control-next:focus-visible {
+    outline: 3px solid #ffc04a;
+    outline-offset: 3px;
+    opacity: 1;
+}
+
+#carouselExample .carousel-control-prev-icon,
+#carouselExample .carousel-control-next-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+#carouselExample .carousel-indicators {
+    gap: 7px;
+    z-index: 2;
+}
+
+#carouselExample .carousel-indicators [data-bs-target] {
+    width: 11px;
+    height: 11px;
+    margin: 0 2px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.82);
+    opacity: 0.85;
+}
+
+#carouselExample .carousel-indicators .active {
+    background-color: #f5a623;
+    border-color: #fff;
+    opacity: 1;
+}
+
+/* Banners do carrossel clicáveis */
+.banner-link {
+    display: block;
+    cursor: pointer;
+}
+
+.banner-link:focus-visible {
+    outline: 3px solid #f5a623;
+    outline-offset: -3px;
+}
+
+@media (max-width: 600px) {
+    #carouselExample .carousel-control-prev {
+        margin-left: 12px;
+    }
+
+    #carouselExample .carousel-control-next {
+        margin-right: 12px;
+    }
+
+    #carouselExample .carousel-control-prev,
+    #carouselExample .carousel-control-next {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* ===================================================
+   BARRA DE CATEGORIAS DO CARDÁPIO E AVISOS DE BUSCA
+=================================================== */
+
+.cardapio1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    align-items: center;
+    margin: 32px auto;
+    text-align: center;
+    width: 100%;
+}
+
+.icones-cardapio {
+    color: #3b3b3b;
+    text-transform: capitalize;
+    font-size: 1.5rem;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    padding: 8px 16px;
+    height: 100%;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    transition: all 0.3s ease;
+}
+
+.icones-cardapio:not(:last-child) {
+    /* =====>  pseudo classe que exclui o último item do grid das configuração do border-right.*/
+    border-right: solid 2px rgba(0, 0, 0, 0.249);
+}
+
+.icones-cardapio img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    /*====> garante que a imagem fique dentro do espaço de 30x30px */
+}
+
+.icones-cardapio::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background-color: rgb(246, 166, 18);
+    transition: 0.3s ease;
+}
+
+.icones-cardapio:hover::after {
+    width: 100%;
+}
+
+.resultado-pesquisa,
+.sem-resultados {
+    width: min(1200px, calc(100% - 32px));
+    margin: 24px auto 0;
+    padding: 14px 18px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.resultado-pesquisa {
+    background: #fff4df;
+    color: #5b3210;
+    font-weight: 700;
+}
+
+.sem-resultados {
+    background: #f7eee8;
+    color: #633426;
+    font-weight: 600;
+}
+
+.resultado-pesquisa[hidden],
+.sem-resultados[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 425px) {
+    .icones-cardapio {
+        font-size: 20px;
+        padding: 8px 6px;
+        gap: 4px;
+    }
+
+    .icones-cardapio img {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    .icones-cardapio {
+        font-size: 0.85rem;
+        padding: 6px 4px;
+    }
+
+    .icones-cardapio img {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 320px) {
+    .icones-cardapio {
+        font-size: 15px;
+        padding: 8px 6px;
+        gap: 4px;
+    }
+
+    .icones-cardapio img {
+        width: 15px;
+        height: 15px;
+    }
+}
+
+
+/* ===================================================
+   GRID E CARDS DO CARDÁPIO
+=================================================== */
+
+.grid {
+    display: grid;
+    margin: 80px auto 0;
+    /* grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); ====> Tava fazendo com que, dependendo da resolução do monitor, caisse de 4 colunas para 3,2 ou 1. */
+    grid-template-columns: repeat(4, 1fr);
+    /*========> fixa o display: grid em 4 colunas, não importa a resolução, porém vamos precisar usar um @media para ajustar as colunas em outras resoluções.*/
+    grid-template-rows: auto;
+    align-items: start;
+    justify-items: center;
+    gap: 50px 10px;
+    padding: 0px 10px;
+    width: 100%;
+    max-width: 1700px;
+    /* ====== impede que os cards do grido fiquei espalhados em telas grandes*/
+}
+
+/* CATEGORIAS BEBIDAS E SOBREMESAS OCULTAS */
+.secao-categoria {
+    display: none !important;
+}
+
+/* Mostra a seção quando ela possuir a classe 'ativa' */
+.secao-categoria.ativa {
+    display: grid !important;
+}
+
+.secao-categoria .card[hidden] {
+    display: none !important;
+}
+
+.card {
+    overflow: hidden;
+    /* ======> garante que as img dos cards não sobreponham o conteiner dos cards*/
+    height: 100%;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0px 2px rgba(0, 0, 0, 0.521);
+    border-radius: 20px;
+    transition: all 0.6s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.521);
+    background-color: rgb(246, 166, 18);
+}
+
+/* Brilho no prato quando vem do banner */
+.card.prato-destaque {
+    animation: pratoDestaque 3.2s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pratoDestaque {
+    0%   { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); transform: scale(1); }
+    15%  { box-shadow: 0 0 0 5px #f5a623, 0 0 28px 8px rgba(245, 166, 35, 0.55); transform: scale(1.04); }
+    35%  { box-shadow: 0 0 0 4px #f5a623, 0 0 18px 4px rgba(245, 166, 35, 0.4); transform: scale(1.02); }
+    55%  { box-shadow: 0 0 0 5px #f5a623, 0 0 28px 8px rgba(245, 166, 35, 0.55); transform: scale(1.04); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 166, 35, 0); transform: scale(1); }
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background-color: #ffffff;
+    transition: all 0.6s ease;
+}
+
+.card-body:hover {
+    background-color: rgb(246, 166, 18);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    background-color: #e9ecef;
+    border-bottom: none;
+    background-image: linear-gradient(black, black);
+    background-size: 0% 2px;
+    background-repeat: no-repeat;
+    background-position: bottom left;
+    transition: background-size 0.5s ease;
+}
+
+.card-img-top:hover {
+    background-size: 100% 2px;
+}
+
+/* Padroniza a escala das embalagens na vitrine de bebidas */
+.card-img-top.bebida-img {
+    object-fit: contain;
+    background: #fff;
+    background-image: none;
+    padding: 8px;
+    transition: transform 0.3s ease;
+}
+
+.card-img-top.bebida-img:hover {
+    transform: scale(1.035);
+}
+
+/* BOTÃO ADICIONAR CARRINHO NOS ITENS */
+.btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 15px;
+    border: 2px solid #e9a51b;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #641b1a, #401211);
+    box-shadow: 0 5px 12px rgba(64, 18, 17, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-solid:hover {
+    transform: translateY(-2px) scale(1.025);
+    border-color: #ffd36b;
+    background: linear-gradient(135deg, #a82f19, #7f1715);
+    box-shadow: 0 0 0 3px rgba(255, 193, 63, 0.2), 0 9px 18px rgba(64, 18, 17, 0.32);
+    color: #fff;
+}
+
+.btn-solid:active {
+    transform: translateY(0) scale(0.99);
+    border-color: #d89420;
+    background: #401211;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.24);
+    color: #fff;
+}
+
+.btn-solid:focus-visible {
+    outline: 3px solid #3b2a13;
+    outline-offset: 3px;
+}
+
+.carrinho-e-preco {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 18px;
+    margin-top: auto; /*===========> empurra o botao de adicionar ao carrinho e o preço sempre para o fundo do card. Antes disso, ele variava a altura no card de acordo com o tamanho da descrição*/
+    padding-top: 16px;
+    border-top: 1px solid #efe7dc;
+}
+
+.preco {
+    margin: 0 0 0 auto;
+    padding: 0;
+    color: #9c5600;
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    align-self: center;
+    transition: all 0.5s ease;
+}
+
+.card-body:hover .preco { /* ==============> se o hover passar no ".card-body" o ".preco" vai ficar preto. Essa funcionalidade só pode ser aplicada em elementos com relação de hierarquia*/
+    color: #241800;
+}
+
+/* Responsividade do Grid e dos Cards */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 425px) {
+    .grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media (max-width: 380px) {
+    .carrinho-e-preco {
+        gap: 8px;
+    }
+
+    .btn-solid {
+        padding: 10px 9px;
+        font-size: 0.82rem;
+    }
+
+    .preco {
+        font-size: 1rem;
+    }
+}
+
+
+/* ===================================================
+   FOOTER
+=================================================== */
+
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    border-top: 1px solid #000000;
+    font-size: 0.9rem;
+}
+
+.footer,
+.footer-sobrenos {
+    background: #101010;
+    color: #fff;
+    padding: 50px 0px 25px;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 80px;
+    width: 100%;
+}
+
+.footer-sobrenos {
+    padding: 50px 20px 25px;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+}
+
+.footer-info h3 {
+    color: #ff8500;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.footer-info p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.footer-logo h2 {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #ff8500;
+    margin-bottom: 8px;
+}
+
+.footer-line {
+    width: 60%;
+    max-width: 200px;
+    height: 1px;
+    background: #ff8500;
+    margin: 0 auto 12px;
+}
+
+.footer-logo p {
+    font-size: 14px;
+    color: #ddd;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+.heart {
+    color: #ff3864;
+    display: inline-block;
+    animation: pulsar 1.3s infinite;
+}
+
+@keyframes pulsar {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 35px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 133, 0, 0.35);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* Responsividade do Footer */
+@media (max-width: 768px) {
+    .footer {
+        padding: 40px 16px 20px;
+    }
+
+    .footer-container {
+        /* Passa de 3 colunas para 1 coluna vertical */
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    /* Coloca o logo em primeiro lugar na pilha do mobile */
+    .footer-logo {
+        order: -1;
+    }
+
+    .footer-logo h2 {
+        font-size: 34px;
+    }
+
+    .footer-info h3 {
+        font-size: 16px;
+    }
+
+    .footer-info p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 425px) {
+    .footer {
+        padding: 20px 16px 10px;
+    }
+
+    .footer-container {
+        gap: 14px;
+    }
+
+    .footer-logo h2 {
+        font-size: 20px;
+    }
+
+    .footer-info h3,
+    .footer-info p {
+        font-size: 12px;
+    }
+}
+
+
+/* ===================================================
+   MODAIS (CARRINHO LATERAL E PAGAMENTO)
+=================================================== */
+
+/* Overlays Gerais */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+/* Modal Lateral do Carrinho */
+.modal-carrinho {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    max-width: 100%;
+    height: 100%;
+    background: white;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.modal-carrinho.ativo {
+    right: 0;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 0 0 15px;
+}
+
+.btn-fechar {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #555;
+}
+
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+.item-carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+.item-info h4 {
+    font-size: 14px;
+    color: #333;
+}
+
+.item-info span {
+    font-size: 12px;
+    color: #777;
+}
+
+.controles-qtd button {
+    background: #ddd;
+    border: none;
+    padding: 2px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.controles-qtd span {
+    margin: 0 8px;
+    font-weight: bold;
+}
+
+.modal-footer {
+    display: block;
+    border-top: 1px solid #ddd;
+    padding: 15px 0 0;
+}
+
+.total-carrinho {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.btn-finalizar,
+.btn-enviar-pedido {
+    width: 100%;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-finalizar:hover,
+.btn-enviar-pedido:hover {
+    background-color: #219653;
+}
+
+/* Modal Central de Pagamento (formulário) */
+.modal-pagamento-container {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 450px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1002;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.formulario .cab {
+    font-size: 20px;
+    color: #333;
+}
+
+.campo {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+
+.campo input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.pagamento {
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.pagamento legend {
+    font-weight: bold;
+    font-size: 14px;
+    color: #444;
+    padding: 0 5px;
+}
+
+.grupo-opcoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+/* Responsividade do Modal */
+@media (max-width: 768px) {
+    .modal-pagamento-container {
+        width: 70%;
+    }
+}
+
+
+/* ===================================================
+   PÁGINA SOBRE NÓS
+=================================================== */
+
+/* Hero e apresentação */
+.sobre-hero {
+    width: min(1160px, calc(100% - 48px));
+    margin: 64px auto 88px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 82px);
+}
+
+.sobre-hero-imagem {
+    position: relative;
+    min-height: 450px;
+    background: #fff8ee;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(54, 33, 12, 0.14);
+}
+
+.sobre-hero-imagem img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.sobre-selo {
+    position: absolute;
+    left: 22px;
+    bottom: 22px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: #17130f;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.3;
+    box-shadow: 0 8px 20px #0003;
+}
+
+.conteudo-sobrenos {
+    flex: 1;
+    max-width: 560px;
+}
+
+.sobrenos-etiqueta {
+    margin: 0 0 12px;
+    color: #b96b00;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+#titulo-sobrenos {
+    margin: 0 0 22px;
+    color: #24201b;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(2.2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+}
+
+.texto-sobrenos {
+    margin: 0 0 15px;
+    padding: 0;
+    color: #514a42;
+    font-size: 1.03rem;
+    line-height: 1.8;
+}
+
+.sobre-link-cardapio {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 12px;
+    padding: 13px 18px;
+    border-radius: 8px;
+    background: #f3a51c;
+    color: #21170b;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.sobre-link-cardapio:hover {
+    background: #ffb52d;
+    color: #21170b;
+    transform: translateY(-2px);
+}
+
+/* Seção de Valores */
+.sobre-valores {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto 88px;
+    text-align: center;
+    padding: 52px 36px 60px;
+    background: #faf4eb;
+    border-radius: 24px;
+}
+
+.sobre-valores .sobrenos-etiqueta {
+    margin-bottom: 10px;
+}
+
+.sobre-valores > h2 {
+    margin: 0 0 34px;
+    color: #24201b;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.valores-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+.valor-card {
+    padding: 26px 24px;
+    background: #fff;
+    border: 1px solid #efe5d7;
+    border-radius: 16px;
+}
+
+.valor-icone {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: #fff0d2;
+    color: #a95d00;
+    font-size: 1.3rem;
+}
+
+.valor-card h3 {
+    margin: 0 0 9px;
+    color: #30271e;
+    font: 700 1.2rem Georgia, serif;
+}
+
+.valor-card p {
+    margin: 0;
+    color: #62594f;
+    line-height: 1.65;
+}
+
+/* Seção de Sabores */
+.sobre-sabores {
+    width: min(1160px, calc(100% - 48px));
+    margin: 0 auto 88px;
+}
+
+.sabores-cabecalho {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 26px;
+}
+
+.sabores-cabecalho h2 {
+    margin: 0;
+    color: #24201b;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.sabores-cabecalho > p {
+    max-width: 370px;
+    margin: 0 0 4px;
+    color: #62594f;
+    line-height: 1.7;
+}
+
+.sabores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.sabor-item {
+    position: relative;
+    height: 245px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f3ede4;
+}
+
+.sabor-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s;
+}
+
+.sabor-item:hover img {
+    transform: scale(1.05);
+}
+
+.sabor-item figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 34px 16px 15px;
+    background: linear-gradient(transparent, rgba(20, 15, 10, 0.82));
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Chamada final (Convite) */
+.sobre-convite {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    width: min(1160px, calc(100% - 48px));
+    min-height: 330px;
+    margin: 0 auto 80px;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 26px;
+    background: radial-gradient(ellipse at 18% 80%, rgba(255, 255, 255, 0.08) 0 20%, transparent 20.5%),
+                radial-gradient(ellipse at 74% 10%, rgba(255, 255, 255, 0.06) 0 19%, transparent 19.5%),
+                #7f1013;
+    color: #fff;
+    box-shadow: 0 18px 42px rgba(48, 18, 15, 0.17);
+}
+
+.sobre-convite > img {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    object-fit: cover;
+}
+
+.sobre-convite-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(30px, 5vw, 64px);
+    background: linear-gradient(135deg, rgba(89, 0, 0, 0.18), rgba(120, 0, 0, 0.2));
+}
+
+.sobre-convite-texto > p {
+    margin: 0 0 14px;
+    color: #ffd18a;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.sobre-convite-texto h2 {
+    max-width: 470px;
+    margin: 0 0 24px;
+    color: #fff;
+    font: 700 clamp(1.8rem, 3vw, 2.5rem)/1.15 Georgia, 'Times New Roman', serif;
+}
+
+.sobre-convite-texto a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 19px;
+    border: 1px solid rgba(255, 255, 255, 0.68);
+    border-radius: 7px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sobre-convite-texto a:hover {
+    background: #fff;
+    color: #7f1013;
+}
+
+/* Responsividade do Sobre Nós */
+@media (max-width: 800px) {
+    .sobre-hero {
+        grid-template-columns: 1fr;
+        width: min(620px, calc(100% - 36px));
+        margin: 36px auto 58px;
+        gap: 28px;
+    }
+
+    .sobre-hero-imagem {
+        min-height: 340px;
+    }
+
+    .sobre-valores,
+    .sobre-sabores {
+        width: min(620px, calc(100% - 36px));
+        margin-bottom: 58px;
+    }
+
+    .valores-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sabores-cabecalho {
+        display: block;
+    }
+
+    .sabores-cabecalho > p {
+        margin-top: 16px;
+    }
+
+    .sabores-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sobre-convite {
+        grid-template-columns: 1fr;
+        width: min(620px, calc(100% - 36px));
+        margin: 0 auto 54px;
+    }
+
+    .sobre-convite > img {
+        height: 260px;
+        min-height: 0;
+    }
+
+    .sobre-convite-texto {
+        padding: 34px 28px;
+    }
+
+    .sobre-convite-texto h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    #titulo-sobrenos {
+        font-size: 2.15rem;
+    }
+
+    .texto-sobrenos {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 460px) {
+    .sobre-hero-imagem {
+        min-height: 280px;
+    }
+
+    .sobre-valores {
+        padding: 38px 18px;
+    }
+
+    .sabores-grid {
+        gap: 10px;
+    }
+
+    .sabor-item {
+        height: 190px;
+    }
+
+    .sabor-item figcaption {
+        padding: 28px 10px 12px;
+        font-size: 0.9rem;
+    }
+}

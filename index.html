@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-iYQeCzEYFbKjA/T2uDLTpkwGzCiq6soy8tYaI1GyVh/UjpbCx/TYkiZhlZB6+fzT" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <link rel="" href="">
+
+    <title>Sabor da Casa</title>
+</head>
+
+<body id="inicio">
+    <header id="cabecalho">
+
+        <!-- LOGO -->
+        <div id="logo">
+            <a href="#inicio" aria-label="Voltar ao início da página">
+                <img class="logo-icon" src="Imagens/05_chapeu_de_cozinha.webp" alt="">
+                <h1>
+                    <strong>Sabor</strong>
+                    <br>
+                    da Casa
+                </h1>
+            </a>
+        </div>
+
+        <!-- MENU -->
+        <nav>
+            <a href="#secao-cardapio">
+                <img src="Imagens/04_cardapio.webp" alt="">
+                <span>Cardápio</span>
+            </a>
+
+            <a href="#carouselExample">
+                <img class="icone-estrela" src="Imagens/02_promocoes_estrela.webp" alt="">
+                <span>Promoções</span>
+            </a>
+
+            <a href="Sobre-nos.html" target="_blank" rel="noopener noreferrer">
+                <img src="Imagens/06_sobre_nos_talheres.webp" alt="">
+                <span>Sobre Nós</span>
+            </a>
+
+            <a href="#secao-contato">
+                <img src="Imagens/01_contato_localizacao.webp" alt="">
+                <span>Contato</span>
+            </a>
+        </nav>
+
+        <!-- CARRINHO + PESQUISA -->
+        <div class="acoes">
+            <form action="#secao-cardapio" method="GET" class="search-form" role="search" id="busca-form">
+                <label for="search-input" class="sr-only">
+                    Pesquisar no site
+                </label>
+                <input type="search" id="search-input" name="q" placeholder="Buscar no cardápio" autocomplete="off">
+            </form>
+
+            <a id="carrinho" href="#" onclick="event.preventDefault(); alternarModalCarrinho(true)">
+                <img src="Imagens/03_carrinho.webp" alt="Carrinho" width="40px">
+                <span id="contador-carrinho">0</span>
+            </a>
+        </div>
+
+    </header>
+    <main>
+        <!-- ================================== Carrossel ========================================================= -->
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500" role="region" aria-label="Promoções">
+                        <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Promoção 1"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Promoção 2"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Promoção 3"></button>
+            </div>
+<div class="carousel-inner">
+                <!-- cada banner tem 2 versoes: larga (computador) e quadrada (celular, ate 600px) -->
+                <div class="carousel-item active">
+                    <a href="#secao-cardapio" class="banner-link" data-pratos="1,2" aria-label="Ver o Bife à Cavalo e o Contra-Filé no cardápio">
+                    <picture> <!-- serve para possibiilitar adicionar várias imagens para diferentes dispositivos-->
+                        <source media="(max-width: 600px)" srcset="Imagens/carrossel/banner1_celular.webp"> <!--- a tag source serve apenas como uma regra para telas de até 600px-->
+                        <img src="Imagens/carrossel/banner1_pc.webp" class="d-block w-100" alt="Prato do Dia por apenas R$ 19">
+                    </picture>
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="#secao-cardapio" class="banner-link" data-pratos="3,6" aria-label="Ver o Frango Grelhado e o Strogonoff no cardápio">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="Imagens/carrossel/banner2_celular.webp">
+                        <img src="Imagens/carrossel/banner2_pc.webp" class="d-block w-100" alt="Combo 2 Pratos + Bebida por R$ 59">
+                    </picture>
+                    </a>
+                </div>
+                <div class="carousel-item">
+                    <a href="#secao-cardapio" class="banner-link" data-pratos="5,4" aria-label="Ver a Feijoada e a Linguiça Mineira no cardápio">
+                    <picture>
+                        <source media="(max-width: 600px)" srcset="Imagens/carrossel/banner3_celular.webp">
+                        <img src="Imagens/carrossel/banner3_pc.webp" class="d-block w-100" alt="Refeição Completa para 2: 2 pratos, 2 sobremesas e 1 bebida por R$ 99">
+                    </picture>
+                    </a>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev" aria-label="Promoção anterior">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Promoção anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next" aria-label="Próxima promoção">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próxima promoção</span>
+            </button>
+        </div>
+
+        <!-- ================================== Barra de navegação da Main (Com data-target) ========================================================= -->
+        <div class="cardapio1" id="secao-cardapio">
+            <div class="icones-cardapio" data-target="secao-pratos">
+                <img src="Imagens/prato.webp" alt="">
+                <span>Pratos</span>
+            </div>
+
+            <div class="icones-cardapio" data-target="secao-bebidas">
+                <img src="Imagens/vecteezy_cold-drink-vector-icon_14734984.webp" alt="">
+                <span>Bebidas</span>
+            </div>
+
+            <div class="icones-cardapio" data-target="secao-sobremesas">
+                <img src="Imagens/sobremesa.webp" alt="">
+                <span>Sobremesa</span>
+            </div>
+        </div>
+       
+        <p id="resultado-pesquisa" class="resultado-pesquisa" aria-live="polite" hidden></p>
+        <p id="sem-resultados" class="sem-resultados" aria-live="polite" hidden></p> <!--esses parágrafos vazios são espécies de placeholders que vão receber as mensagens da barra de pesquisa-->
+        <div class="grid secao-categoria ativa" id="secao-pratos">
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/bifeacavalo.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Bife à Cavalo </h4>
+                  <p class="card-text">Bife bovino grelhado suculento coberto com ovo frito de gema mole, acompanhado de arroz soltinho e batatas fritas crocantes. Nem cavalo aguenta!</p>
+                <div class="carrinho-e-preco">
+                    <a href="#" class="btn-solid theme-primary"
+                     data-id="1" data-nome="Bife à Cavalo" data-preco="30.00">🛒 Adicionar ao Carrinho</a>          
+                    <p class="preco">R$30,00</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/carne.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                <h4 class="card-title">Contra-Filé com Fritas</h4>
+                <p class="card-text">Corte nobre de contra-filé grelhado no ponto certo, servido com arroz branco, feijão caseiro, salada fresca e batatas fritas douradas.</p>
+                <div class="carrinho-e-preco">
+                    <a href="#" class="btn-solid theme-primary"
+                     data-id="2" data-nome="Contra-Filé com Fritas" data-preco="32.00">🛒 Adicionar ao Carrinho</a>
+                    <p class="preco">R$32,00</p> 
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/frango.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                <h4 class="card-title">Frango Grelhado com Salada</h4>
+                <p class="card-text">Filé de frango grelhado macio e dourado, servido com arroz branco, feijão fresquinho e mix variado de salada colorida.</p>
+                <div class="carrinho-e-preco">
+                    <a href="#" class="btn-solid theme-primary"
+                         data-id="3" data-nome="Frango Grelhado com Salada" data-preco="25.00">🛒 Adicionar ao Carrinho</a>
+                    <p class="preco">R$25,00</p>     
+                </div>         
+              </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/linguica.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Linguiça Mineira com Farofa</h4>
+                  <p class="card-text">Linguiça toscana mineira bem acebolada e dourada na chapa, servida com arroz branco, feijão, salada e farofa temperada da casa.</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="4" data-nome="Linguiça Mineira com Farofa" data-preco="24.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$24,00</p>     
+                  </div>   
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/feijoada.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Feijoada</h4>
+                  <p class="card-text">Feijão-preto temperado com carnes nobres e defumadas, acompanhado de arroz branco, couve refogada no alho, farofa crocante e rodela de laranja.</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="5" data-nome="Feijoada" data-preco="32.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$32,00</p>     
+                  </div>                       
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/strogonoff.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Strogonoff de Frango</h4>
+                  <p class="card-text">Tiras de frango macias envolvidas em molho cremoso com cogumelos, servidas com arroz branco soltinho e batata-palha bem crocante.</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="6" data-nome="Strogonoff de Frango" data-preco="28.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$28,00</p>     
+                  </div>    
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/sobrecoxa.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Sobrecoxa Assada</h4>
+                  <p class="card-text">Sobrecoxa de frango assada com pele dourada e tempero caseiro, servida com arroz branco, feijão e legumes salteados na manteiga.</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="7" data-nome="Sobrecoxa Assada" data-preco="22.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$22,00</p>     
+                  </div>    
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/salada.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Salada Verde</h4>
+                  <p class="card-text">Mix refrescante de folhas verdes com tomates frescos, pepino crocante, cebola roxa e azeitonas, temperado com azeite de oliva extravirgem.</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="8" data-nome="Salada Verde" data-preco="18.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$18,00</p>     
+                  </div>    
+                </div>
+            </section>
+        </div>
+
+         <div class="grid secao-categoria" id="secao-bebidas">
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-fanta-laranja.webp" class="card-img-top bebida-img" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Fanta Laranja</h4>
+                  <p class="card-text">Garrafa de Fanta Laranja 2L</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="9" data-nome="Fanta Laranja" data-preco="12.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$12,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-fanta-uva.webp" class="card-img-top bebida-img" alt="Lata de Fanta Uva 350 ml">
+                <div class="card-body">
+                  <h4 class="card-title">Fanta Uva</h4>
+                  <p class="card-text">Lata de Fanta Uva 350 ml</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="10" data-nome="Fanta Uva" data-preco="6.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$6,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-coca-cola.webp" class="card-img-top bebida-img" alt="Lata de Coca-Cola 350 ml">
+                <div class="card-body">
+                  <h4 class="card-title">Coca Cola</h4>
+                  <p class="card-text">Lata de Coca-Cola 350 ml</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="11" data-nome="Coca Cola" data-preco="6.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$6,00</p>     
+                  </div>    
+                </div>
+            </section>
+             
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-guarana.webp" class="card-img-top bebida-img" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Guaraná Antártica</h4>
+                  <p class="card-text">Garrafa de Guaraná Antártica 2L</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="12" data-nome="Guaraná Antártica" data-preco="12.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$12,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-matte-leao.webp" class="card-img-top bebida-img" alt="Lata de Matte Leão com gás, sabor limão 290 ml">
+                <div class="card-body">
+                  <h4 class="card-title">Matte Leão (Sabor Limão)</h4>
+                  <p class="card-text">Lata de Matte Leão com gás, sabor limão 290 ml</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="13" data-nome="Matte Leão (Sabor Limão)" data-preco="6.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$6,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-delvalle-laranja.webp" class="card-img-top bebida-img" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Del Valle Laranja</h4>
+                  <p class="card-text">Garrafa de Del Valle Laranja 1,5L</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="14" data-nome="Del Valle Laranja" data-preco="10.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$10,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-delvalle-uva-lata.webp" class="card-img-top bebida-img" alt="Lata de Del Valle sabor uva">
+                <div class="card-body">
+                  <h4 class="card-title">Del Valle Uva</h4>
+                  <p class="card-text">Lata de Del Valle Uva</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="15" data-nome="Del Valle Uva" data-preco="5.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$5,00</p>     
+                  </div>    
+                </div>                 
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/menu-mineirinho.webp" class="card-img-top bebida-img" alt="Garrafa de Mineirinho 2L">
+                <div class="card-body">
+                  <h4 class="card-title">Mineirinho</h4>
+                  <p class="card-text">Garrafa de Mineirinho 2L</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="16" data-nome="Mineirinho" data-preco="10.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$10,00</p>     
+                  </div>    
+                </div>
+            </section>
+        </div>
+      
+           <div class="grid secao-categoria" id="secao-sobremesas">
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/moussemaracuja.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Mousse de Maracujá</h4>
+                  <p class="card-text">Mousse de Maracujá no Pote</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="17" data-nome="Mousse de Maracujá" data-preco="8.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$8,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/bolodecenoura.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Bolo de Cenoura</h4>
+                  <p class="card-text">Fatia de Bolo de Cenoura</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="18" data-nome="Bolo de Cenoura" data-preco="9.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$9,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/brownie.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Brownie</h4>
+                  <p class="card-text">Brownie de Chocolate (1 unidade)</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="19" data-nome="Brownie" data-preco="8.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$8,00</p>     
+                  </div>    
+                </div>
+            </section>
+             
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/pavedechocolate.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Pavê de Chocolate</h4>
+                  <p class="card-text">Pavê de Chocolate (pedaço)</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="20" data-nome="Pavê de Chocolate" data-preco="10.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$10,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/petitgateau.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Petit Gatêau</h4>
+                  <p class="card-text">Petit Gatêau de Chocolate (acompanha Bola de Sorvete)</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="21" data-nome="Petit Gatêau" data-preco="16.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$16,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/pudim.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Pudim</h4>
+                  <p class="card-text">Pudim (fatia)</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="22" data-nome="Pudim" data-preco="9.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$9,00</p>     
+                  </div>    
+                </div>
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/rocambole.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Rocambole de Chocolate</h4>
+                  <p class="card-text">Rocambole de Chocolate (fatia)</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="23" data-nome="Rocambole de Chocolate" data-preco="9.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$9,00</p>     
+                  </div>    
+                </div>                 
+            </section>
+
+            <section class="card">
+                <img loading="lazy" decoding="async" src="Imagens/tortaholandesa.webp" class="card-img-top" alt="...">
+                <div class="card-body">
+                  <h4 class="card-title">Torta Holandesa</h4>
+                  <p class="card-text">Torta Holandesa (fatia)</p>
+                  <div class="carrinho-e-preco">
+                        <a href="#" class="btn-solid theme-primary"
+                         data-id="24" data-nome="Torta Holandesa" data-preco="12.00">🛒 Adicionar ao Carrinho</a>
+                        <p class="preco">R$12,00</p>     
+                  </div>    
+                </div>
+            </section>
+        </div>
+
+
+        <!-- Modal Lateral do Carrinho -->
+    <div class="modal-overlay" id="modalOverlayCarrinho" onclick="alternarModalCarrinho(false)"></div> <!-- deixa o fundo escurecido -->
+    <div class="modal-carrinho" id="modalCarrinho">
+        <div class="modal-header">
+            <h2>Seu Carrinho</h2>
+            <button class="btn-fechar" onclick="alternarModalCarrinho(false)">&times;</button>
+        </div>
+        <div class="modal-body" id="listaCarrinhoHtml">
+            <!-- Os itens do carrinho entram aqui via JavaScript -->
+        </div>
+        <div class="modal-footer">
+            <div class="total-carrinho">
+                <span>Total:</span>
+                <span id="valorTotalHtml">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="abrirModalPagamento()">Ir para Pagamento</button>
+        </div>
+    </div>
+
+    <!-- Modal do Formulário de Pagamento -->
+    <div class="modal-overlay" id="modalOverlayPagamento" onclick="fecharModalPagamento()"></div>
+    <div class="modal-pagamento-container" id="modalPagamento">
+        <div class="formulario">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h1 class="cab" style="margin: 0;">Pagamento</h1>
+                <button class="btn-fechar" onclick="fecharModalPagamento()">&times;</button>
+            </div>
+
+            <!-- Resumo rápido no topo do pagamento -->
+            <div id="resumoCarrinhoPagamento" style="background: #f8f9fa; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 14px;">
+                <!-- Preenchido via JS -->
+            </div>
+
+            <div class="corpo">
+                <form id="formPagamento">
+                    <div class="campo">
+                        <label for="nome">Nome:</label>
+                        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone:</label>
+                        <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ex.: 21-96408-4028" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="endereco">Endereço:</label>
+                        <input id="endereco" name="endereco" type="text" placeholder="Ex.: Rua 7 de Setembro" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="numero">Número:</label>
+                        <input id="numero" name="numero" type="text" inputmode="numeric" placeholder="Ex.: 123" required>
+                    </div>
+
+                    <fieldset class="pagamento">
+                        <legend>Método de pagamento:</legend>
+                        <div class="grupo-opcoes">
+                            <div class="opcao">
+                                <input id="pix" name="pagamento" type="radio" value="Pix" required>
+                                <label for="pix">Pix</label>
+                            </div>
+                            <div class="opcao">
+                                <input id="credito" name="pagamento" type="radio" value="Crédito">
+                                <label for="credito">Crédito</label>
+                            </div>
+                            <div class="opcao">
+                                <input id="debito" name="pagamento" type="radio" value="Débito">
+                                <label for="debito">Débito</label>
+                            </div>
+                            <div class="opcao">
+                                <input id="dinheiro" name="pagamento" type="radio" value="Dinheiro">
+                                <label for="dinheiro">Dinheiro</label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn-enviar-pedido">Enviar Pedido</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    </main>
+
+    <footer class="footer" id="secao-contato">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h3>Endereço</h3>
+                <p>
+                    Rua Exemplo, 123<br>
+                    Rio de Janeiro - RJ
+                </p>
+            </div>
+
+            <div class="footer-logo">
+                <h2>Sabor da Casa</h2>
+                <div class="footer-line"></div>
+                <p>
+                    Feito com carinho
+                    <span class="heart">♥️</span>
+                </p>
+            </div>
+
+            <div class="footer-info">
+                <h3>Contato</h3>
+                <p>
+                    (21) 99999-9999<br>
+                    contato@sabordacasa.com
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 Sabor da Casa. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8" crossorigin="anonymous">
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
